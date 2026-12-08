@@ -1,0 +1,14 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/book", "destination": "https://www.medworxweightloss.com/service-page/make-an-appointment-in-hermitage", "permanent": false },
+    { "source": "/questions", "destination": "https://www.medworxweightloss.com/service-page/have-questions-or-need-more-info", "permanent": false },
+    { "source": "/service-page/make-an-appointment-in-hermitage", "destination": "/book", "permanent": false },
+    { "source": "/service-page/have-questions-or-need-more-info", "destination": "/questions", "permanent": false },
+    { "source": "/book-online", "destination": "/book", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+  ]
+}
