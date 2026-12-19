@@ -2,14 +2,51 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/book", "destination": "https://www.optimantra.com/optimus/om/patientaccess/servicesallV2?pid=bDM6SnZKVG4remRZS1dlVTh4cG1JSGczSFNidVFFUU40QnRWd0VocFdTUkRVND0%3D&lid=bDM6a0k0YVZCcXFLMktyUGJPZlEzVk52QlI4UEF3U0NjTTRhSTZkRElCNmMrbHM%3D", "permanent": false },
-    { "source": "/questions", "destination": "/contact#contact-form", "permanent": false },
-    { "source": "/service-page/make-an-appointment-in-hermitage", "destination": "/book", "permanent": false },
-    { "source": "/service-page/have-questions-or-need-more-info", "destination": "/contact#contact-form", "permanent": false },
-    { "source": "/book-online", "destination": "/book", "permanent": false }
+    {
+      "source": "/questions",
+      "destination": "/contact#contact-form",
+      "permanent": false
+    },
+    {
+      "source": "/service-page/make-an-appointment-in-hermitage",
+      "destination": "/book",
+      "permanent": false
+    },
+    {
+      "source": "/service-page/have-questions-or-need-more-info",
+      "destination": "/contact#contact-form",
+      "permanent": false
+    },
+    {
+      "source": "/book-online",
+      "destination": "/book",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/book",
+      "destination": "/api/book"
+    }
   ]
 }
