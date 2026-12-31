@@ -48,6 +48,16 @@
       start:s?+new Date(s+'T00:00'):0,end:e?+new Date(e+'T23:59:59.999'):0,on:S.edit?(S.all.find(function(x){return x.id===S.edit})||{}).on!==false:true};
   }
   function draw(){
+    if(!document.getElementById('mail-management')){
+      const link=document.createElement('a');
+      link.id='mail-management';link.className='btn btn-blue-outline';
+      link.href='https://mail.medworxweightloss.com/admin/';
+      link.textContent='Manage mailboxes';link.rel='noreferrer';
+      fetch('/api/mail-status',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(s=>{
+        if(s?.provider==="namecheap")link.href="https://ap.www.namecheap.com/";
+        if(["namecheap","self-hosted"].includes(s?.provider) && !out.hidden && !document.getElementById(link.id))out.before(link);
+      }).catch(()=>{});
+    }
     var editing=S.edit&&S.all.find(function(a){return a.id===S.edit});
     app.innerHTML='<h1 style="font-size:clamp(28px,4vw,40px);margin:0 0 6px">Announcements</h1><p class="muted" style="margin:0 0 22px">Post specials, closures and news as a pop-up window or a banner. Changes appear on the site within about 30 seconds.</p>'+
      '<div class="card"><h2 style="font-size:22px;margin:0 0 8px">'+(editing?'Edit announcement':'New announcement')+'</h2>'+form(editing)+'<div id="pv"></div></div>'+
@@ -72,6 +82,6 @@
       if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Confirm delete';setTimeout(function(){if(b.isConnected){b.dataset.sure='';b.textContent='Delete'}},4000);return}
       var x=await post('/api/announcements',{action:'delete',id:b.dataset.d});if(x.ok){S.all=x.all;if(S.edit===b.dataset.d)S.edit=null;draw()}})});
   }
-  out.addEventListener('click',async function(){await post('/api/admin-login',null,'DELETE');out.hidden=true;login()});
+  out.addEventListener('click',async function(){await post('/api/admin-login',null,'DELETE');document.getElementById('mail-management')?.remove();out.hidden=true;login()});
   boot();
 })();

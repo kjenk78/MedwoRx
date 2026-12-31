@@ -22,3 +22,12 @@ One-time setup in Vercel:
 - **Banner**: a strip under the menu on the pages you choose; visitors can close it for their visit.
 - Optional start and end dates switch announcements on and off automatically. Changes appear within about 30 seconds.
 - Changing `ADMIN_PASSWORD` signs the administrator out everywhere.
+
+## Employee access
+The MedWoRx Employee footer button opens /employee. The clinic login remains available independently. No mail passwords, messages, privileges or provider API keys are handled by this website. The announcements login does not authorize mailbox administration.
+
+Leave MEDWORX_MAIL_READY unset until the provider is ready. For self-hosting use MEDWORX_MAIL_PROVIDER=self-hosted (mail.medworxweightloss.com, mailcow admin at /admin/). For Namecheap use MEDWORX_MAIL_PROVIDER=namecheap (privateemail.com, Namecheap dashboard for administration). In either case set MEDWORX_MAIL_READY=true and redeploy only after acceptance testing. Unset the flag and redeploy to hide email links. Hiding links does not disable accounts.
+
+Before cutover, verify external delivery, SPF/DKIM/DMARC and rollback MX records. Verify each user has an individual account and MFA. Provision support@medworxweightloss.com separately. Require individual delegation, shared history and send-as permissions. Confirm access with an authorized test account and denial with a second account. Remove the first user's group membership and verify revocation without affecting their personal mailbox. For offboarding also disable login, revoke sessions/app passwords and retain clinic records. Never share a support password. Confirm vendor agreements and privacy controls before using patient information. No changes to contact form routing.
+
+Run node --test tests/employee-mail.test.mjs

@@ -220,3 +220,7 @@ p{margin:0}
 .prose a{color:var(--blue);font-weight:700}
 .steps-list{padding-left:22px;display:flex;flex-direction:column;gap:10px}
 .meds b a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+.bottom .staff{align-items:center}
+.bottom .staff .employee-entry{color:#fff;border:1px solid #96b3d5;border-radius:8px;padding:9px 14px;font-weight:700}
+.bottom .staff .employee-entry:hover,.bottom .staff .employee-entry:focus-visible{background:#fff;color:var(--navy);text-decoration:none}
